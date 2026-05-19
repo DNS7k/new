@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 14% 7%;
+    --foreground: 220 10% 90%;
+
+    --card: 228 14% 11%;
+    --card-foreground: 220 10% 90%;
+
+    --popover: 228 14% 11%;
+    --popover-foreground: 220 10% 90%;
+
+    --primary: 340 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 12% 16%;
+    --secondary-foreground: 220 10% 75%;
+
+    --muted: 228 10% 16%;
+    --muted-foreground: 220 6% 45%;
+
+    --accent: 340 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 10% 18%;
+    --input: 228 10% 18%;
+    --ring: 340 100% 55%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 228 14% 11%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 340 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 12% 16%;
+    --sidebar-accent-foreground: 220 10% 75%;
+    --sidebar-border: 228 10% 18%;
+    --sidebar-ring: 340 100% 55%;
+
+    --success: 152 60% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --canvas-bg: #0f1117;
+    --canvas-card: #1a1d27;
+    --canvas-border: #2a2d3a;
+    --canvas-accent: #ff1a6c;
+    --canvas-accent-secondary: #00d4d4;
+    --canvas-line: #3a3d6a;
+    --canvas-hover: #4a4d6a;
+    --canvas-pill: #23263a;
+    --canvas-pill-border: #3a3d4a;
+
+    --font-display: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Prevent iOS input zoom */
+  @media (max-width: 640px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* React Flow overrides */
+.react-flow__background {
+  background-color: var(--canvas-bg) !important;
+}
+
+.react-flow__minimap {
+  background-color: var(--canvas-card) !important;
+  border: 1px solid var(--canvas-border) !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls {
+  background: var(--canvas-card) !important;
+  border: 1px solid var(--canvas-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: var(--canvas-card) !important;
+  border-color: var(--canvas-border) !important;
+  color: #888 !important;
+  fill: #888 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--canvas-pill) !important;
+  color: var(--canvas-accent) !important;
+  fill: var(--canvas-accent) !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.5;
+}
+
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  border: 2px solid var(--canvas-border) !important;
+  background: var(--canvas-card) !important;
+}
+
+.react-flow__handle:hover {
+  border-color: var(--canvas-accent) !important;
+  background: var(--canvas-accent) !important;
+}
+
+/* Animated dashed edge */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+.edge-animated {
+  stroke-dasharray: 4 3;
+  animation: dash-flow 1s linear infinite;
+}
+
+/* Pulsing node border */
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--canvas-accent); box-shadow: 0 0 0 0 rgba(255, 26, 108, 0.3); }
+  50% { border-color: var(--canvas-accent); box-shadow: 0 0 12px 2px rgba(255, 26, 108, 0.2); }
+}
+
+.node-generating {
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
